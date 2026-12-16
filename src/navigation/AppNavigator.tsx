@@ -13,12 +13,12 @@ export function AppNavigator() {
             name="PostList"
             component={PostListScreen}
             options={{title: 'Posts'}}
-            /> // Like UIViewController
+            /> 
             <Stack.Screen 
             name="PostDetail"
             component={PostDetailScreen}
             options={{title: 'Post'}}
-            /> // Like UIViewController
-        </Stack.Navigator> // UINavigationController
+            /> 
+        </Stack.Navigator> 
     );
 }

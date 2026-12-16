@@ -4,8 +4,7 @@
  *
  * @format
  */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
+import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
   SafeAreaProvider,
@@ -13,29 +12,34 @@ import {
   SafeAreaView,
 } from 'react-native-safe-area-context';
 import { PostListScreen } from './src/views/PostListScreen';
+import { AppNavigator } from './src/navigation/AppNavigator';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={{flex: 1}}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-      </SafeAreaView>
+      <NavigationContainer>
+        <AppNavigator />
+          
+            <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+            
+         
+        
+      </NavigationContainer>
     </SafeAreaProvider>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+// function AppContent() {
+//   const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <PostListScreen />
-    </View>
-  );
-}
+//   return (
+//     <View style={styles.container}>
+//       <PostListScreen/>
+//     </View>
+//   );
+// }
 
 const styles = StyleSheet.create({
   container: {

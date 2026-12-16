@@ -1,14 +1,17 @@
+import { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { RootStackParamList } from "../navigation/types";
 import { ActivityIndicator, Button, FlatList, StyleSheet, Text, View }   from "react-native";
-
 import { Post } from "../models/Post";
 import { usePostsViewModel } from "../viewmodels/usePostsViewModel";
 import { PostItem } from "./PostItem";
 
-export function PostListScreen() {
+type Props = NativeStackScreenProps<RootStackParamList, 'PostList'>;
+
+export function PostListScreen({ navigation }: Props) {
 const {posts, loading, refreshing, error, doRefresh} = usePostsViewModel();
 
 const handlePress = (post: Post) => {
-    console.log('Tapped post', post.id);
+    navigation.navigate('PostDetail', { postId: post.id});
 };
 
 if (loading) {
